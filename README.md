@@ -11,7 +11,7 @@ Application web full-stack de gestion, visualisation et analyse de données étu
 
 | Couche | Technologie |
 |---|---|
-| Backend | Python 3.13, FastAPI, Pydantic |
+| Backend | Python 3.14, FastAPI, Pydantic |
 | Base de données | PostgreSQL, psycopg2, SQL manuel |
 | Frontend | HTML5, Tailwind CSS, JavaScript (fetch) |
 | Visualisation | Chart.js |
@@ -23,7 +23,7 @@ Application web full-stack de gestion, visualisation et analyse de données étu
 ## 🗂️ Structure du Projet
 
 ```
-PROJECT_P8/
+Gestion_Etudiants/
 ├── backend/
 │   └── app/
 │       ├── main.py                    # Point d'entrée FastAPI
@@ -53,6 +53,8 @@ PROJECT_P8/
 │       ├── dashboard.js               # Graphiques Chart.js
 │       ├── archives.js                # Affichage + restauration archives
 │       └── import.js                  # Import JSON vers PostgreSQL
+├── scripts/
+│   └── seed_db.py                     # Données de test en base
 ├── requirements.txt
 ├── run.sh                             # Lancer le serveur
 ├── setup.sh                           # Installation complète
@@ -160,7 +162,7 @@ Cas particuliers :
 ## 🚀 Installation et Lancement
 
 ### Prérequis
-- Python 3.13+
+- Python 3.13+ (testé avec 3.14)
 - PostgreSQL installé et démarré
 - Git
 
@@ -168,8 +170,8 @@ Cas particuliers :
 
 ```bash
 # Cloner le projet
-git clone https://github.com/votre-username/PROJECT_P8.git
-cd PROJECT_P8
+git clone https://github.com/abdoudjigo/Gestion-donnees-etudiantes.git
+cd Gestion-donnees-etudiantes
 
 # Lancer le script d'installation
 chmod +x setup.sh
@@ -229,7 +231,8 @@ notes      (id, etudiant_id, matiere_id, nom_evaluation,
 | v0.4 | Frontend liste + ajout + édition | ✅ |
 | v0.5 | Dashboard + Chart.js | ✅ |
 | v0.6 | Notes + moyennes dans modale | ✅ |
-| v1.0 | Version complète fonctionnelle | 🔄 En cours |
+| v1.0 | Version complète fonctionnelle | ✅ |
+| v1.1 | Nettoyage (dépendances, venv local, scripts) | ✅ |
 
 ---
 

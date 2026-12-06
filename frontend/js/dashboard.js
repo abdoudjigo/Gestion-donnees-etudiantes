@@ -181,11 +181,16 @@ function afficherRepartition(data) {
     const canvas = document.getElementById('graphiqueSource');
     if (!canvas) return;
 
-    // nb_db = étudiants en base, total_db = total actifs en base
-    // On n'a pas le nombre JSON ici (ils viennent du fichier)
-    // On affiche juste les DB actifs vs archivés pour illustration
-    const nbDb      = data.db      || 0;
+    // total_db = étudiants actifs en base (créés ou importés du JSON)
+    // total_archives = étudiants archivés en base
+    const nbDb       = data.total_db       || 0;
     const nbArchives = data.total_archives || 0;
+
+    if (nbDb === 0 && nbArchives === 0) {
+        canvas.parentElement.innerHTML +=
+            '<p class="text-gray-400 text-sm text-center mt-2">Aucune donnée disponible</p>';
+        return;
+    }
 
     new Chart(canvas, {
         type: 'doughnut',

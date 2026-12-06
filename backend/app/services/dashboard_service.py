@@ -179,17 +179,19 @@ def get_top10() -> dict:
 
 
 def get_repartition_source() -> dict:
-    """Nombre d'étudiants par source (DB uniquement — JSON vient du fichier)."""
+    """Nombre d'étudiants en base : actifs (par source) et archivés."""
     row = executer_requete(
         """SELECT
-               SUM(CASE WHEN source = 'DB'   THEN 1 ELSE 0 END) AS nb_db,
-               COUNT(*) AS total
-           FROM etudiants WHERE archived = FALSE""",
+               SUM(CASE WHEN archived = FALSE AND source = 'DB' THEN 1 ELSE 0 END) AS nb_db,
+               SUM(CASE WHEN archived = FALSE THEN 1 ELSE 0 END)                  AS total,
+               SUM(CASE WHEN archived = TRUE  THEN 1 ELSE 0 END)                  AS archives
+           FROM etudiants""",
         une_ligne=True
     )
-    nb_db = int(row['nb_db']) if row and row['nb_db'] else 0
-    total = int(row['total']) if row and row['total'] else 0
+    nb_db    = int(row['nb_db'])    if row and row['nb_db']    else 0
+    total    = int(row['total'])    if row and row['total']    else 0
+    archives = int(row['archives']) if row and row['archives'] else 0
     return {
         "success": True,
-        "data": {"db": nb_db, "total_db": total}
+        "data": {"db": nb_db, "total_db": total, "total_archives": archives}
     }

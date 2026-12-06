@@ -13,7 +13,7 @@ RESET="\033[0m"
 
 # ── Chemins ──────────────────────────────────────────────────
 PROJET_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-VENV_DIR="$PROJET_DIR/../venv"
+VENV_DIR="$PROJET_DIR/venv"
 REQUIREMENTS="$PROJET_DIR/requirements.txt"
 SCHEMA_SQL="$PROJET_DIR/backend/app/sql/schema.sql"
 DB_NAME="project_gestion_donnees_etudiantes"
@@ -66,6 +66,15 @@ if ! pg_isready -q 2>/dev/null; then
     sudo service postgresql start
     sleep 2
 fi
+
+# Vérifier VRAIMENT que le serveur répond
+if ! pg_isready -q 2>/dev/null; then
+    echo -e "${ROUGE}❌ PostgreSQL ne répond pas.${RESET}"
+    echo -e "   Diagnostic : ${JAUNE}pg_lsclusters${RESET}"
+    echo -e "   Si le cluster est 'down' sans dossier de données, recréez-le :"
+    echo -e "   ${JAUNE}sudo pg_dropcluster 18 main && sudo pg_createcluster 18 main --start${RESET}"
+    exit 1
+fi
 echo -e "${VERT}✅ PostgreSQL est actif${RESET}"
 
 # ── Étape 4 : Créer la base de données ───────────────────────
@@ -79,8 +88,12 @@ DB_EXISTE=$(sudo -u postgres psql -tAc \
 if [ "$DB_EXISTE" = "1" ]; then
     echo -e "${JAUNE}   Base '$DB_NAME' déjà existante — ignoré${RESET}"
 else
-    sudo -u postgres psql -c "CREATE DATABASE $DB_NAME;" 2>/dev/null
-    echo -e "${VERT}✅ Base '$DB_NAME' créée${RESET}"
+    if sudo -u postgres psql -c "CREATE DATABASE $DB_NAME;"; then
+        echo -e "${VERT}✅ Base '$DB_NAME' créée${RESET}"
+    else
+        echo -e "${ROUGE}❌ Impossible de créer la base '$DB_NAME'.${RESET}"
+        exit 1
+    fi
 fi
 
 # ── Étape 5 : Créer les tables ───────────────────────────────

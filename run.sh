@@ -19,7 +19,7 @@ echo ""
 # ── 1. Trouver la racine du projet (dossier de ce script) ───
 PROJET_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BACKEND_DIR="$PROJET_DIR/backend/app"
-VENV_DIR="$PROJET_DIR/../venv"
+VENV_DIR="$PROJET_DIR/venv"
 
 echo -e "📁 Projet    : $PROJET_DIR"
 echo -e "📁 Backend   : $BACKEND_DIR"

@@ -9,6 +9,9 @@ __pycache__/
 # Variables d'environnement
 .env
 
+# Éditeur
+.vscode/
+
 # Fichiers système
 .DS_Store
-*.logbackend/app/config.py
+*.log

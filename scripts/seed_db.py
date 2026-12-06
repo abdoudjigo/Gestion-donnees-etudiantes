@@ -1,13 +1,13 @@
 """
 seed_db.py — Insère des étudiants de test directement en base
-Exécuter depuis backend/app/ : python seed_db.py
+Exécuter depuis la racine du projet : venv/bin/python scripts/seed_db.py
 
 Ce script insère 10 étudiants propres avec leurs notes.
 Formule : moyenne_matière = (moyenne_devoirs + examen) / 2
 """
 
 import sys, os
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "backend", "app"))
 
 from database import obtenir_connexion
 
